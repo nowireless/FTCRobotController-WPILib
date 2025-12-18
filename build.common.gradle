@@ -21,7 +21,9 @@ apply plugin: 'com.android.application'
 
 android {
 
-    compileSdkVersion 30
+    // Needed for Java 16+ language features (e.g. records) in dependent modules.
+    // Keep `minSdkVersion` and `targetSdkVersion` as-is for FTC.
+    compileSdkVersion 36
 
     signingConfigs {
         release {
@@ -116,4 +118,3 @@ android {
 repositories {
     mavenCentral()
 }
-
