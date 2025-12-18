@@ -1,0 +1,38 @@
+import java.text.SimpleDateFormat
+
+apply plugin: 'com.android.library'
+
+android {
+
+    defaultConfig {
+        minSdkVersion 24
+        //noinspection ExpiredTargetSdkVersion
+        targetSdkVersion 28
+        buildConfigField "String", "APP_BUILD_TIME", '"' + (new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ", Locale.ROOT).format(new Date())) + '"'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileSdkVersion 30
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            java.srcDir 'src/generated/main/java'
+        }
+    }
+    namespace = 'org.cistemb.wpiutil'
+}
+
+dependencies {
+    api "org.ejml:ejml-simple:0.43.1"
+    api "us.hebi.quickbuf:quickbuf-runtime:1.3.3"
+}
+
+apply from: '../build.dependencies.gradle'
