@@ -16,15 +16,21 @@ public final class RuntimeLoader {
    * @return A load error message.
    */
   private static String getLoadErrorMessage(String libraryName, UnsatisfiedLinkError ule) {
-    String jvmLocation = ProcessHandle.current().info().command().orElse("Unknown");
+    // This repo targets Android (FTC) where the upstream WPILib desktop/native
+    // extraction machinery (CombinedRuntimeLoader, JVM location probing, etc.)
+    // isn't applicable. Keep the message informative but Android-compatible.
     StringBuilder msg = new StringBuilder(512);
     msg.append(libraryName)
-        .append(" could not be loaded from path.\n" + "\tattempted to load for platform ")
-        .append(CombinedRuntimeLoader.getPlatformPath())
-        .append("\nLast Load Error: \n")
+        .append(" could not be loaded.\n")
+        .append("Last Load Error:\n")
         .append(ule.getMessage())
         .append('\n')
-        .append(String.format("JVM Location: %s\n", jvmLocation));
+        .append(
+            String.format(
+                "os.name=%s os.arch=%s java.version=%s\n",
+                System.getProperty("os.name", "Unknown"),
+                System.getProperty("os.arch", "Unknown"),
+                System.getProperty("java.version", "Unknown")));
     if (System.getProperty("os.name").startsWith("Windows")) {
       msg.append(
           "A common cause of this error is using a JVM with an incorrect MSVC runtime.\n"
