@@ -54,7 +54,7 @@ android {
 }
 
 dependencies {
-    implementation project(':wpiutil')
+    api project(':wpiutil')
     api project(':wpiunits')
     api "org.ejml:ejml-simple:0.43.1"
     api "us.hebi.quickbuf:quickbuf-runtime:1.3.3"
